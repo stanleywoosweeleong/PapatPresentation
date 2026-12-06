@@ -75,7 +75,7 @@ Planned total 11.75 min, leaving 3.25 min for questions. Slides marked *Inside* 
 
 ## 13. Live test
 
-**3 min. Before the meeting:** sign in on the staff phone as an administrator, tap **Turn on** when FindMyTree offers notifications (check Settings → Notifications says they are on), then send yourself one test report; keep the phone unlocked with sound on. Administrators are alerted for reports **without a council**, so ask the volunteer to choose a **Community recorded** tree (a council tree alerts that council's staff instead). **During:** one person reports; hold up the staff phone when it buzzes; open the report; set In review, then Resolved; ask them to reopen the tree to see the status. If time allows, open a community tree with missing details → Edit details → fill in the road and choose the council. **After:** resolve the demo reports and hide any test tree.
+**3 min. Before the meeting:** sign in on the staff phone as an administrator, tap **Turn on** when FindMyTree offers notifications (check Settings → Notifications says they are on), then send yourself one test report; keep the phone unlocked with sound on. Administrators are alerted for reports **without a council**, so ask the volunteer to choose a **Community recorded** tree (a council tree alerts that council's staff instead). **During:** one person reports; hold up the staff phone when it buzzes; open the report; set Acknowledged, then Resolved; ask them to reopen the tree to see the status. If time allows, open a community tree with missing details → Edit details → fill in the road and choose the council. **After:** resolve the demo reports and hide any test tree.
 
 ## 14. Privacy and safety
 
