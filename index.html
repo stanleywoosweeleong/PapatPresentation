@@ -598,8 +598,8 @@ const SLIDES = [
       <p class="sub">${dual({en:'A free app for residents and councils to map, care for and report trees',ms:'Aplikasi percuma untuk penduduk dan PBT memeta, menjaga dan melaporkan pokok',zh:'让居民和地方政府一起记录、照顾和报告树木的免费软件'})}</p>
       <div style="display:flex;align-items:center;gap:20px">
         ${logo(84)}
-        <div><div style="font-family:var(--display);font-weight:700;font-size:36px">${t({en:'Presented by Rene',ms:'Dibentangkan oleh Rene',zh:'主讲：Rene'})}</div>
-        <div class="muted">FindMyTree · <b class="gold">${esc(APP_URL.replace(/^https:\/\//,'').replace(/\/$/,''))}</b></div></div>
+        <div><div style="font-family:var(--display);font-weight:700;font-size:36px">FindMyTree</div>
+        <div class="muted">${t({en:'Free · any phone · English, BM, 中文, தமிழ்',ms:'Percuma · mana-mana telefon · English, BM, 中文, தமிழ்',zh:'免费 · 任何手机 · English、BM、中文、தமிழ்'})}</div></div>
       </div>
     </div>
     <div class="phones" style="flex:none;gap:22px">${shotsFor('map').slice(0,2).map(src=>`<figure class="phone"><div class="scr" style="width:250px;height:540px"><img src="${src}" alt="" decoding="async"></div></figure>`).join('')}</div>
@@ -614,8 +614,8 @@ const SLIDES = [
         {en:'We will use it in the live test. No app store and no account needed. The second code opens these slides.',ms:'Kita akan gunakannya dalam ujian langsung. Tiada app store, tiada akaun diperlukan. Kod kedua membuka slaid ini.',zh:'现场测试时会用到。不用应用商店，不用注册。第二个二维码打开这份简报。'})}
       <div>${waButton()}</div>
     </div>
-    ${qr('app',300,{en:'FindMyTree app',ms:'Aplikasi FindMyTree',zh:'FindMyTree 软件'},APP_URL)}
-    ${qr('talk',170,{en:'These slides',ms:'Slaid ini',zh:'这份简报'},TALK_URL)}
+    ${qr('app',300,{en:'FindMyTree app',ms:'Aplikasi FindMyTree',zh:'FindMyTree 软件'})}
+    ${qr('talk',170,{en:'These slides',ms:'Slaid ini',zh:'这份简报'})}
   </div>${foot()}`,
   notes:`<b>15 s.</b> Ask everyone to scan the big code now so the app is open before the live test. iPhone users: open in Safari. The small code opens these slides on their own phone.` },
 
@@ -642,7 +642,7 @@ const SLIDES = [
           {en:'English, Bahasa Melayu, 中文 and தமிழ்',ms:'English, Bahasa Melayu, 中文 dan தமிழ்',zh:'English、Bahasa Melayu、中文和 தமிழ்'},
           {en:'Large text and high contrast, readable in sunlight',ms:'Teks besar dan kontras tinggi, jelas di bawah matahari',zh:'大字体、高对比度，阳光下也看得清'}])}
       </div>
-      ${qr('app',300,{en:'Open FindMyTree',ms:'Buka FindMyTree',zh:'打开 FindMyTree'},APP_URL)}
+      ${qr('app',300,{en:'Open FindMyTree',ms:'Buka FindMyTree',zh:'打开 FindMyTree'})}
     </div>${foot()}`,
   notes:`<b>1 min.</b> Stress: it is a website that behaves like an app, so there is nothing to install from a store and nothing to pay. Field officers can record trees without signal; the records upload later without duplicates. Four languages; the forms and staff tools are still mostly English, and the translations need a native-speaker check.` },
 
@@ -779,8 +779,8 @@ const SLIDES = [
       <div style="margin-top:-6px">${waButton()}</div>
       <p class="sub">${dual({en:'Try it this week: map a tree near you and tell us what is missing.',ms:'Cuba minggu ini: petakan pokok berhampiran anda dan beritahu kami apa yang kurang.',zh:'这周试试看：记录你家附近的一棵树，告诉我们还缺什么。'})}</p>
       <div class="row" style="gap:60px;align-items:flex-start">
-        ${qr('app',240,{en:'FindMyTree app',ms:'Aplikasi FindMyTree',zh:'FindMyTree 软件'},APP_URL)}
-        ${qr('talk',240,{en:'These slides',ms:'Slaid ini',zh:'这份简报'},TALK_URL)}
+        ${qr('app',240,{en:'FindMyTree app',ms:'Aplikasi FindMyTree',zh:'FindMyTree 软件'})}
+        ${qr('talk',240,{en:'These slides',ms:'Slaid ini',zh:'这份简报'})}
       </div>
     </div>${foot()}`,
   notes:`<b>Close.</b> Thank them. Repeat the three asks from the previous slide. Leave this slide up during questions.` },

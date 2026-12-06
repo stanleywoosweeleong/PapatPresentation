@@ -1,5 +1,5 @@
 // Keeps the talk, its screenshots and icons available offline.
-const SHELL = 'fmt-talk-shell-d221f55667';   // replaced on every new version
+const SHELL = 'fmt-talk-shell-3f210878e1';   // replaced on every new version
 const SHOTS = 'fmt-talk-shots';             // kept across versions, so "Save offline" survives updates
 const FILES = ["index.html","manifest.webmanifest","favicon.ico","icons/icon-192.png","icons/icon-512.png","icons/apple-touch-icon.png"];
 const SCOPE = new URL('./', self.registration.scope).pathname;

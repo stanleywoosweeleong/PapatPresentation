@@ -1,6 +1,6 @@
 # FindMyTree briefing
 
-Slides for Rene's FindMyTree pilot briefing: 17 slides in English, Bahasa Malaysia and 中文, timed for a 15-minute slot with a live test. Each topic slide is followed by an optional "inside the app" slide with real FindMyTree screens (demo data).
+Slides for the FindMyTree pilot briefing: 17 slides in English, Bahasa Malaysia and 中文, timed for a 15-minute slot with a live test. Each topic slide is followed by an optional "inside the app" slide with real FindMyTree screens (demo data).
 
 - **Online:** https://stanleywoosweeleong.github.io/PapatPresentation/ (installable to a phone's home screen; works offline after the first visit)
 - **The app:** https://stanleywoosweeleong.github.io/findmytree/static/
@@ -47,6 +47,6 @@ Built on the presenting app from [SharingEvent](https://github.com/stanleywooswe
 
 ## Editing
 
-The slide text is in `index.html`, in the `SLIDES` list (each text has `en`, `ms` and `zh`). The Malay and Chinese wording was drafted by machine: please have native speakers check it. The presenter's name is on the title slide ("Presented by Rene").
+The slide text is in `index.html`, in the `SLIDES` list (each text has `en`, `ms` and `zh`). The Malay and Chinese wording was drafted by machine: please have native speakers check it.
 
 Costs on the cost slide (Supabase Free and Pro) were current in December 2026; check supabase.com before quoting a budget.

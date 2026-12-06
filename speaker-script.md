@@ -1,6 +1,6 @@
 # Speaker script: FindMyTree briefing
 
-Presented by Rene · 15-minute slot, including a live test
+15-minute slot, including a live test
 
 Open https://stanleywoosweeleong.github.io/PapatPresentation/ in Chrome. Press **P** for Projector Mode, **S** for the presenter window (notes + pace timer), **?** for all keys.
 
