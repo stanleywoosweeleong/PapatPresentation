@@ -6,7 +6,7 @@ Slides for the FindMyTree pilot briefing: 16 slides in English, Bahasa Malaysia 
 - **The app:** https://stanleywoosweeleong.github.io/findmytree/static/
 - `index.html`: the presentation app (logo, QR codes and fonts are built in)
 - `shots/`: app screenshots in English, Bahasa Malaysia and 中文 (`<topic>-<en|ms|zh>-<n>.jpg`); the slides show the set matching the chosen language
-- `icons/`, `manifest.webmanifest`, `sw.js`: make the talk installable and available offline
+- `icons/`, `manifest.webmanifest`, `sw.js`: make the talk installable and available offline. The talk has its own icon (a gold presentation screen, `icons/talk-icon.svg`) so it is not mistaken for the FindMyTree app on a home screen
 - `speaker-script.md`: timing table and speaker notes for every slide
 
 Built on the presenting app from [SharingEvent](https://github.com/stanleywoosweeleong/SharingEvent).
