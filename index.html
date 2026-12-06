@@ -607,17 +607,16 @@ const SLIDES = [
   notes:`<b>Open (30 s).</b> Thank them for the time. One sentence on the problem: trees in our towns are planted, damaged and lost without anyone keeping a record. FindMyTree is a free app that lets residents and councils keep that record together. Say what's coming: the problem, how it works, a <b>live test</b> on our phones, cost, and the pilot we'd like to run.` },
 
 /* 2 */ { min:0.25, name:'Follow on your phone',
-  html: () => `<div class="row grow" style="align-items:center;gap:48px">
+  html: () => `<div class="row grow" style="align-items:center;gap:56px">
     <div class="col" style="gap:26px;flex:1 1 0;min-width:620px">
       ${head({en:'Before we start',ms:'Sebelum mula',zh:'开始之前'},
-        {en:'Open the app on your phone',ms:'Buka aplikasi di telefon anda',zh:'用手机打开软件'},
-        {en:'We will use it in the live test. No app store and no account needed. The second code opens these slides.',ms:'Kita akan gunakannya dalam ujian langsung. Tiada app store, tiada akaun diperlukan. Kod kedua membuka slaid ini.',zh:'现场测试时会用到。不用应用商店，不用注册。第二个二维码打开这份简报。'})}
+        {en:'Open the app on your phone',ms:'Buka aplikasi di telefon anda',zh:'用手机打开软件'})}
       <div>${waButton()}</div>
     </div>
-    ${qr('app',300,{en:'FindMyTree app',ms:'Aplikasi FindMyTree',zh:'FindMyTree 软件'})}
-    ${qr('talk',170,{en:'These slides',ms:'Slaid ini',zh:'这份简报'})}
+    ${qr('app',260,{en:'FindMyTree app',ms:'Aplikasi FindMyTree',zh:'FindMyTree 软件'})}
+    ${qr('talk',260,{en:'These slides',ms:'Slaid ini',zh:'这份简报'})}
   </div>${foot()}`,
-  notes:`<b>15 s.</b> Ask everyone to scan the big code now so the app is open before the live test. iPhone users: open in Safari. The small code opens these slides on their own phone.` },
+  notes:`<b>15 s.</b> Ask everyone to scan the left code now so the app is open before the live test (no app store, no account). iPhone users: open in Safari. The right code opens these slides on their own phone.` },
 
 /* 3 */ { min:1, name:'The problem',
   html: () => `${head({en:'Why',ms:'Kenapa',zh:'为什么'},
