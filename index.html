@@ -564,7 +564,7 @@ const foot = () => `<div class="foot"><span><b>FindMyTree</b> · ${t({en:'Every 
 const qr = (key, size, label, url) => `<figure class="qr"><div class="code" style="width:${size}px;height:${size}px">${D.qr[key]}</div><figcaption>${label?t(label):''}${url?`<code>${esc(url.replace(/^https:\/\//,'').replace(/\/$/,''))}</code>`:''}</figcaption></figure>`;
 const step = (n, b, s) => `<div class="step"><div class="n">${n}</div><div><b>${t(b)}</b>${s?`<span>${t(s)}</span>`:''}</div></div>`;
 const card = (title, body, icon='') => `<div class="card" style="padding:20px 24px;display:flex;flex-direction:column;gap:8px;min-width:0">${icon?`<div style="font-size:40px;line-height:1">${icon}</div>`:''}<b style="font-family:var(--display);font-size:calc(30px*var(--k));line-height:1.15">${t(title)}</b><span class="small muted">${t(body)}</span></div>`;
-const ticks = items => `<div class="col" style="gap:12px">${items.map(x=>`<div class="small" style="display:flex;gap:12px"><b class="gold">✓</b><span>${t(x)}</span></div>`).join('')}</div>`;
+const ticks = (items, big) => `<div class="col" style="gap:${big?22:12}px">${items.map(x=>`<div class="${big?'':'small'}" style="display:flex;gap:${big?16:12}px"><b class="gold">✓</b><span>${t(x)}</span></div>`).join('')}</div>`;
 const logo = (size=96) => `<img src="${D.brand.emblem}" alt="" style="width:${size}px;height:${size}px;border-radius:${Math.round(size*.22)}px;flex:none">`;
 
 const APP_URL = D.urls.app;
@@ -584,7 +584,7 @@ const insideSlide = ids => ({ min:0.25, extra:true, name:'Inside: ' + ids.map(id
     return `<div class="row" style="align-items:center;gap:22px">
         ${logo(84)}
         <div class="head" style="gap:6px;min-width:0"><div class="kick">${t({en:'Inside the app · demo data',ms:'Di dalam aplikasi · data demo',zh:'软件内页 · 示范资料'})}</div><h2>${t(a.title)}</h2></div>
-        <div style="margin-left:auto;flex:none">${qr('app',130,'','')}</div></div>
+</div>
       <div class="phones">${phones.map(p=>`<figure class="phone"><div class="scr"><img src="${p.src}" alt="${esc(t(D.apps[p.id].title))}" decoding="async"></div></figure>`).join('')}</div>${foot()}`; },
   notes:`<b>15 s, optional.</b> Point at one thing on each phone. These are real FindMyTree screens with demo records. Short on time? Press <b>Shift + →</b> to jump to the next topic.` });
 
@@ -639,9 +639,8 @@ const SLIDES = [
           {en:'Map and list of every tree, searchable by road, town or tree ID',ms:'Peta dan senarai semua pokok, boleh dicari ikut jalan, bandar atau ID pokok',zh:'所有树木的地图和列表，可按路名、城镇或树木编号搜索'},
           {en:'Works in the field without signal; uploads when the phone is back online',ms:'Berfungsi di lapangan tanpa liputan; dimuat naik apabila telefon kembali dalam talian',zh:'野外没信号也能用，恢复网络后自动上传'},
           {en:'English, Bahasa Melayu, 中文 and தமிழ்',ms:'English, Bahasa Melayu, 中文 dan தமிழ்',zh:'English、Bahasa Melayu、中文和 தமிழ்'},
-          {en:'Large text and high contrast, readable in sunlight',ms:'Teks besar dan kontras tinggi, jelas di bawah matahari',zh:'大字体、高对比度，阳光下也看得清'}])}
+          {en:'Large text and high contrast, readable in sunlight',ms:'Teks besar dan kontras tinggi, jelas di bawah matahari',zh:'大字体、高对比度，阳光下也看得清'}],true)}
       </div>
-      ${qr('app',300,{en:'Open FindMyTree',ms:'Buka FindMyTree',zh:'打开 FindMyTree'})}
     </div>${foot()}`,
   notes:`<b>1 min.</b> Stress: it is a website that behaves like an app, so there is nothing to install from a store and nothing to pay. Field officers can record trees without signal; the records upload later without duplicates. Four languages; the forms and staff tools are still mostly English, and the translations need a native-speaker check.` },
 
@@ -711,10 +710,10 @@ const SLIDES = [
   html: () => `<div class="row" style="align-items:center;gap:22px">
       <div class="head grow" style="gap:6px"><div class="kick">${t({en:'Live test · now',ms:'Ujian langsung · sekarang',zh:'现场测试 · 现在'})}</div>
       <h2>${dual({en:'From your phone to the council in under a minute',ms:'Dari telefon anda kepada PBT dalam masa kurang seminit',zh:'从你的手机到地方政府，一分钟内'})}</h2></div>
-      ${qr('app',150,'','')}</div>
+</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px" class="grow">
       <div class="col" style="gap:14px"><div class="kick" style="font-size:22px">${t({en:'On your phone',ms:'Di telefon anda',zh:'在你的手机上'})}</div>
-        ${step(1,{en:'Scan and open FindMyTree',ms:'Imbas dan buka FindMyTree',zh:'扫码打开 FindMyTree'})}
+        ${step(1,{en:'Open FindMyTree',ms:'Buka FindMyTree',zh:'打开 FindMyTree'},{en:'Use the code from the start of the talk.',ms:'Guna kod di awal pembentangan.',zh:'用开场时的二维码。'})}
         ${step(2,{en:'Tap a tree → Report a problem',ms:'Tekan pokok → Laporkan masalah',zh:'点一棵树 → 报告问题'},{en:'Pick a tree marked "Community recorded".',ms:'Pilih pokok bertanda "Direkod komuniti".',zh:'选一棵标着「社区记录」的树。'})}
         ${step(3,{en:'Type DEMO and send',ms:'Taip DEMO dan hantar',zh:'输入 DEMO 后发送'})}
       </div>
@@ -777,10 +776,6 @@ const SLIDES = [
       <h1 style="font-size:88px">${dual({en:'Thank you. Questions?',ms:'Terima kasih. Ada soalan?',zh:'谢谢！有问题吗？'})}</h1>
       <div style="margin-top:-6px">${waButton()}</div>
       <p class="sub">${dual({en:'Try it this week: map a tree near you and tell us what is missing.',ms:'Cuba minggu ini: petakan pokok berhampiran anda dan beritahu kami apa yang kurang.',zh:'这周试试看：记录你家附近的一棵树，告诉我们还缺什么。'})}</p>
-      <div class="row" style="gap:60px;align-items:flex-start">
-        ${qr('app',240,{en:'FindMyTree app',ms:'Aplikasi FindMyTree',zh:'FindMyTree 软件'})}
-        ${qr('talk',240,{en:'These slides',ms:'Slaid ini',zh:'这份简报'})}
-      </div>
     </div>${foot()}`,
   notes:`<b>Close.</b> Thank them. Repeat the three asks from the previous slide. Leave this slide up during questions.` },
 ];
