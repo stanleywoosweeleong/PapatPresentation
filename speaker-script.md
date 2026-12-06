@@ -83,7 +83,7 @@ Planned total 11.75 min, leaving 3.25 min for questions. Slides marked *Inside* 
 
 ## 15. Running cost
 
-**1 min.** The pilot costs nothing. After a public launch the one real bill is Supabase Pro, US$25 a month. We add US$5 a month for storage, because every tree planted adds photos, and a 25% contingency for faster growth, the exchange rate and any service tax on overseas digital services. That gives US$450 a year, about RM 1,890, or roughly RM 160 a month. Ringgit figures use 4.20 to the dollar, a little above today's rate on purpose. Check supabase.com/pricing before quoting a final budget.
+**1 min.** The pilot costs nothing. After a public launch we budget for every item in the costing paper: the database (US$25 a month), more storage as trees are planted, a web address, a paid map if traffic is heavy, and App Store and Google Play listings if wanted (Apple may waive its fee for non-profits, education and government). With a 25% contingency for faster growth, the exchange rate and tax, that is about US$1,030 or RM 4,430 in the first year, roughly RM 370 a month. Without the optional map and store listings it is about RM 2,150 a year. People's time to check plantings is the biggest cost and is not in this figure. Check supabase.com/pricing before quoting a final budget.
 
 ## 16. Thank you
 

@@ -742,35 +742,36 @@ const SLIDES = [
 
 /* 11 */ { min:1, name:'Running cost',
   html: () => {
-    const R = 4.2, usd = n => 'US$' + n.toLocaleString('en-US', {minimumFractionDigits: n % 1 ? 2 : 0}), rm = n => 'RM ' + Math.round(n * R).toLocaleString('en-US');
+    // Same items and rate as the costing document given to the institution (RM 4.3 to the US dollar, RM rounded to the nearest 5).
+    const R = 4.3, usd = n => 'US$' + n.toLocaleString('en-US'), rm = n => 'RM ' + (Math.round(n * R / 5) * 5).toLocaleString('en-US');
     const rows = [
-      [{en:'Supabase Pro: database, sign-in, photos',ms:'Supabase Pro: pangkalan data, log masuk, gambar',zh:'Supabase Pro：数据库、登录、照片'},{en:'US$25 × 12 months',ms:'US$25 × 12 bulan',zh:'每月 25 美元 × 12'},300],
-      [{en:'More storage as more trees are planted',ms:'Storan tambahan apabila lebih banyak pokok ditanam',zh:'种的树越多，需要的存储越多'},{en:'US$5 a month: 40 GB more, about 250,000 more photos',ms:'US$5 sebulan: 40 GB lagi, kira-kira 250,000 gambar lagi',zh:'每月 5 美元：多 40 GB，约 25 万张照片'},60],
-      [{en:'App hosting, phone alerts, person check',ms:'Pengehosan aplikasi, makluman telefon, semakan manusia',zh:'软件托管、手机提醒、真人验证'},{en:'GitHub Pages, Web Push, Cloudflare Turnstile',ms:'GitHub Pages, Web Push, Cloudflare Turnstile',zh:'GitHub Pages、Web Push、Cloudflare Turnstile'},0],
+      [{en:'Database (Supabase Pro): trees, photos, sign-in',ms:'Pangkalan data (Supabase Pro): pokok, gambar, log masuk',zh:'数据库（Supabase Pro）：树木、照片、登录'},{en:'US$25 × 12 months',ms:'US$25 × 12 bulan',zh:'每月 25 美元 × 12'},300],
+      [{en:'More storage as more trees are planted',ms:'Storan tambahan apabila lebih banyak pokok ditanam',zh:'种的树越多，需要的存储越多'},{en:'US$5 a month: 40 GB more, about 250,000 more photos',ms:'US$5 sebulan: +40 GB (~250,000 gambar)',zh:'每月 5 美元：多 40 GB，约 25 万张照片'},60],
+      [{en:'Own web address, e.g. papat.my',ms:'Alamat web sendiri, cth. papat.my',zh:'自己的网址，例如 papat.my'},{en:'Upper estimate',ms:'Anggaran tertinggi',zh:'按上限估计'},40],
+      [{en:'Map from a paid provider, if traffic is heavy',ms:'Peta daripada penyedia berbayar, jika trafik tinggi',zh:'流量大时改用付费地图'},{en:'Up to US$25 a month',ms:'Sehingga US$25 sebulan',zh:'每月最多 25 美元'},300],
+      [{en:'App Store and Google Play listings, if wanted',ms:'Penyenaraian App Store dan Google Play, jika mahu',zh:'上架 App Store 和 Google Play（如需要）'},{en:'Apple US$99 a year, Google US$25 once',ms:'Apple US$99 setahun, Google US$25 sekali',zh:'苹果每年 99 美元，谷歌一次性 25 美元'},124],
     ];
-    const cell = 'padding:6px 12px;border-bottom:1px solid var(--line, #d9e1d6)', num = cell + ';text-align:right;white-space:nowrap';
-    const line = (label, sub, n, strong) => `<tr${strong ? ' style="font-weight:800"' : ''}><td style="${cell}">${t(label)}${sub ? `<div class="tiny muted" style="font-weight:400">${t(sub)}</div>` : ''}</td><td style="${num}">${usd(n)}</td><td style="${num}">${rm(n)}</td></tr>`;
-    const sub = rows.reduce((a, r) => a + r[2], 0), buffer = sub * 0.25, total = sub + buffer;
-    return `${head({en:'Cost',ms:'Kos',zh:'费用'},{en:'Free for the pilot, about RM 160 a month after launch',ms:'Perintis percuma, kira-kira RM 160 sebulan selepas itu',zh:'试行免费，正式推出后每月约 160 令吉'})}
-    <div class="row grow" style="gap:28px;align-items:flex-start">
-      <div class="card grow" style="padding:10px 14px;min-width:0">
+    const cell = 'padding:7px 14px;border-bottom:1px solid var(--line, #d9e1d6)', num = cell + ';text-align:right;white-space:nowrap';
+    const line = (label, sub, n) => `<tr><td style="${cell}">${t(label)}${sub ? ` <span class="tiny muted">· ${t(sub)}</span>` : ''}</td><td style="${num}">${usd(n)}</td><td style="${num}">${rm(n)}</td></tr>`;
+    const sub = rows.reduce((a, r) => a + r[2], 0), buffer = Math.round(sub * 0.25), total = sub + buffer;
+    return `${head({en:'Cost',ms:'Kos',zh:'费用'},{en:'Pilot free; RM ' + (Math.round(total * R / 5) * 5).toLocaleString('en-US') + ' a year after launch',ms:'Perintis percuma; bajet RM ' + (Math.round(total * R / 5) * 5).toLocaleString('en-US') + ' setahun selepas itu',zh:'试行免费；正式推出后每年预算 ' + (Math.round(total * R / 5) * 5).toLocaleString('en-US') + ' 令吉'})}
+    <div class="card" style="padding:6px 12px;min-width:0">
         <table class="small" style="width:100%;border-collapse:collapse">
-          <tr class="tiny muted"><th style="${cell};text-align:left">${t({en:'Yearly budget after the public launch',ms:'Bajet setahun selepas pelancaran awam',zh:'公开推出后的每年预算'})}</th><th style="${num}">US$</th><th style="${num}">RM</th></tr>
+          <tr class="tiny muted"><th style="${cell};text-align:left">${t({en:'First year after the public launch, every option included',ms:'Tahun pertama selepas pelancaran awam, semua pilihan dikira',zh:'公开推出后第一年，含所有可选项'})}</th><th style="${num}">US$</th><th style="${num}">RM</th></tr>
           ${rows.map(r => line(r[0], r[1], r[2])).join('')}
           ${line({en:'Subtotal',ms:'Jumlah kecil',zh:'小计'}, null, sub)}
           ${line({en:'Contingency (25%)',ms:'Kontingensi (25%)',zh:'应急预备金（25%）'},{en:'Faster growth, exchange rate, tax',ms:'Pertumbuhan lebih cepat, kadar tukaran, cukai',zh:'增长更快、汇率、税'}, buffer)}
-          <tr class="gold" style="font-family:var(--display);font-weight:800;font-size:calc(30px*var(--k))"><td style="padding:10px 12px">${t({en:'Total a year',ms:'Jumlah setahun',zh:'每年合计'})}<div class="tiny muted" style="font-family:var(--sans, inherit);font-weight:400">${t({en:'About a month',ms:'Kira-kira sebulan',zh:'约每月'})}: ${usd(total / 12)} · ${rm(total / 12)}</div></td><td style="padding:10px 12px;text-align:right">${usd(total)}</td><td style="padding:10px 12px;text-align:right;white-space:nowrap">${rm(total)}</td></tr>
+          <tr class="gold" style="font-family:var(--display);font-weight:800;font-size:calc(30px*var(--k))"><td style="padding:8px 12px">${t({en:'Total a year',ms:'Jumlah setahun',zh:'每年合计'})}<div class="tiny muted" style="font-family:var(--sans, inherit);font-weight:400">${t({en:'About a month',ms:'Kira-kira sebulan',zh:'约每月'})}: ${usd(Math.round(total / 12))} · ${rm(total / 12)}</div></td><td style="padding:8px 12px;text-align:right">${usd(total)}</td><td style="padding:8px 12px;text-align:right;white-space:nowrap">${rm(total)}</td></tr>
         </table>
       </div>
-      <div class="col" style="width:470px;flex:none;gap:18px">
-        ${card({en:'Pilot: RM 0',ms:'Perintis: RM 0',zh:'试行：0 令吉'},{en:'Everything runs on free plans. The free database holds about 3,000 tree photos (500 MB).',ms:'Semua pada pelan percuma: muat kira-kira 3,000 gambar pokok (500 MB).',zh:'全部使用免费方案。免费数据库约可存 3,000 张树木照片（500 MB）。'})}
-        ${card({en:'Why a buffer',ms:'Mengapa ada penampan',zh:'为什么要预留'},{en:'Every planted tree adds photos. Pro includes 8 GB (about 50,000 photos); each extra GB is US$0.125 a month.',ms:'Setiap pokok menambah gambar. Pro: 8 GB (kira-kira 50,000 gambar); setiap GB tambahan US$0.125 sebulan.',zh:'每种一棵树都会增加照片。Pro 含 8 GB（约 5 万张照片）；每多 1 GB 每月 0.125 美元。'})}
-    <div class="tiny muted" style="padding:0 6px">${t({en:'RM at 4.20 per US$ (about 4.1 now), billed monthly in US$. Move to Pro before the public launch: free projects pause after a week unused.',ms:'RM pada 4.20 setiap US$ (kini kira-kira 4.1), dibil bulanan dalam US$. Naik taraf ke Pro sebelum pelancaran awam: projek percuma dijeda selepas seminggu tidak digunakan.',zh:'按 1 美元兑 4.20 令吉计算（目前约 4.1），每月以美元收费。公开推出前升级到 Pro：免费项目一周没人用就会暂停。'})}</div>
-      </div>
+    <div class="row" style="gap:16px;align-items:stretch">
+      <div class="tiny" style="flex:1;border-left:4px solid var(--gold, #c9a227);padding:2px 0 2px 12px"><b>${t({en:'Pilot: RM 0.',ms:'Perintis: RM 0.',zh:'试行：0 令吉。'})}</b> ${t({en:'Free plans hold about 3,000 tree photos. Hosting, phone alerts and the person check stay free.',ms:'Pelan percuma: kira-kira 3,000 gambar pokok. Pengehosan, makluman dan semakan manusia kekal percuma.',zh:'免费方案约可存 3,000 张树木照片。托管、手机提醒和真人验证一直免费。'})}</div>
+      <div class="tiny" style="flex:1;border-left:4px solid var(--gold, #c9a227);padding:2px 0 2px 12px"><b>${t({en:'Not in the budget: people\'s time.',ms:'Tiada dalam bajet: masa kakitangan.',zh:'未计入：人力时间。'})}</b> ${t({en:'Checking plantings takes about 40–50 hours per 1,000 pledges, plus moderation and support.',ms:'Menyemak penanaman: kira-kira 40–50 jam bagi 1,000 ikrar, serta moderasi dan sokongan.',zh:'核实种植每 1,000 份认种约需 40–50 小时，另加审核和答疑。'})}</div>
+      <div class="tiny" style="flex:1;border-left:4px solid var(--gold, #c9a227);padding:2px 0 2px 12px">${t({en:'RM at 4.3 per US$, billed monthly in US$. Without the optional map and store rows: about RM 2,150 a year.',ms:'RM pada 4.3 setiap US$, dibil bulanan dalam US$. Tanpa baris peta dan kedai aplikasi pilihan: kira-kira RM 2,150 setahun.',zh:'按 1 美元兑 4.3 令吉计算，每月以美元收费。不含可选的地图和应用商店：每年约 2,150 令吉。'})}</div>
     </div>
 ${foot()}`;
   },
-  notes:`<b>1 min.</b> The pilot costs nothing. After a public launch the one real bill is Supabase Pro, US$25 a month. We add US$5 a month for storage, because every tree planted adds photos, and a 25% contingency for faster growth, the exchange rate and any service tax on overseas digital services. That gives US$450 a year, about RM 1,890, or roughly RM 160 a month. Ringgit figures use 4.20 to the dollar, a little above today's rate on purpose. Check supabase.com/pricing before quoting a final budget.` },
+  notes:`<b>1 min.</b> The pilot costs nothing. After a public launch we budget for every item in the costing paper: the database (US$25 a month), more storage as trees are planted, a web address, a paid map if traffic is heavy, and App Store and Google Play listings if wanted (Apple may waive its fee for non-profits, education and government). With a 25% contingency for faster growth, the exchange rate and tax, that is about US$1,030 or RM 4,430 in the first year, roughly RM 370 a month. Without the optional map and store listings it is about RM 2,150 a year. People's time to check plantings is the biggest cost and is not in this figure. Check supabase.com/pricing before quoting a final budget.` },
 
 /* 12 */ { min:0.5, name:'Thank you', deep:true,
   html: () => `<div class="col grow" style="justify-content:center;gap:30px">

@@ -49,4 +49,4 @@ Built on the presenting app from [SharingEvent](https://github.com/stanleywooswe
 
 The slide text is in `index.html`, in the `SLIDES` list (each text has `en`, `ms` and `zh`). The Malay and Chinese wording was drafted by machine: please have native speakers check it.
 
-Costs on the cost slide (Supabase Free and Pro, US$25 a month plus US$5 for storage growth and a 25% contingency, converted at RM 4.20 to the dollar) were current in December 2026; check supabase.com/pricing before quoting a budget.
+Costs on the cost slide follow the costing paper given to the institution ("FindMyTree for PAPAT — costs to plan for"): Supabase Pro, storage growth, a web address, a paid map provider and app store listings, plus a 25% contingency, at RM 4.3 to the US dollar. Prices were current in December 2026; check supabase.com/pricing before quoting a budget.
