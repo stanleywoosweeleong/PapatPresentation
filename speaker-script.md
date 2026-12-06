@@ -20,11 +20,10 @@ Open https://stanleywoosweeleong.github.io/PapatPresentation/ in Chrome. Press *
 | 12 | Inside: Filling in a public record | 0.25 | 6:15 |
 | 13 | Live test | 3 | 6:30 |
 | 14 | Privacy and safety | 0.75 | 9:30 |
-| 15 | Running cost | 0.75 | 10:15 |
-| 16 | Pilot plan | 1 | 11:00 |
-| 17 | Thank you | 0.5 | 12:00 |
+| 15 | Running cost | 1 | 10:15 |
+| 16 | Thank you | 0.5 | 11:15 |
 
-Planned total 12.5 min, leaving 2.5 min for questions. Slides marked *Inside* are optional: **Shift + →** skips them.
+Planned total 11.75 min, leaving 3.25 min for questions. Slides marked *Inside* are optional: **Shift + →** skips them.
 
 ## 1. Title
 
@@ -76,7 +75,7 @@ Planned total 12.5 min, leaving 2.5 min for questions. Slides marked *Inside* ar
 
 ## 13. Live test
 
-**3 min. Before the meeting:** sign in on the staff phone as an administrator, turn on Settings → Notifications and send yourself one test report; keep the phone unlocked with sound on. Administrators are alerted for reports **without a council**, so ask the volunteer to choose a **Community recorded** tree (a council tree alerts that council's staff instead). **During:** one person reports; hold up the staff phone when it buzzes; open the report; set In review, then Resolved; ask them to reopen the tree to see the status. If time allows, open a community tree with missing details → Edit details → fill in the road and choose the council. **After:** resolve the demo reports and hide any test tree.
+**3 min. Before the meeting:** sign in on the staff phone as an administrator, tap **Turn on** when FindMyTree offers notifications (check Settings → Notifications says they are on), then send yourself one test report; keep the phone unlocked with sound on. Administrators are alerted for reports **without a council**, so ask the volunteer to choose a **Community recorded** tree (a council tree alerts that council's staff instead). **During:** one person reports; hold up the staff phone when it buzzes; open the report; set In review, then Resolved; ask them to reopen the tree to see the status. If time allows, open a community tree with missing details → Edit details → fill in the road and choose the council. **After:** resolve the demo reports and hide any test tree.
 
 ## 14. Privacy and safety
 
@@ -84,12 +83,8 @@ Planned total 12.5 min, leaving 2.5 min for questions. Slides marked *Inside* ar
 
 ## 15. Running cost
 
-**45 s.** Everything runs on free tiers today. The one cost to plan is Supabase Pro at US$25 a month once the public relies on it, mainly so the project never pauses and has room for photos. Phone alerts themselves are free. Check current prices on supabase.com before quoting a budget.
+**1 min.** The pilot costs nothing. After a public launch the one real bill is Supabase Pro, US$25 a month. We add US$5 a month for storage, because every tree planted adds photos, and a 25% contingency for faster growth, the exchange rate and any service tax on overseas digital services. That gives US$450 a year, about RM 1,890, or roughly RM 160 a month. Ringgit figures use 4.20 to the dollar, a little above today's rate on purpose. Check supabase.com/pricing before quoting a final budget.
 
-## 16. Pilot plan
+## 16. Thank you
 
-**1 min.** Keep the ask concrete: approval, one council contact, one planting site and date. Measure after three months. Mention what we'll build next so it's clear the app keeps improving.
-
-## 17. Thank you
-
-**Close.** Thank them. Repeat the three asks from the previous slide. Leave this slide up during questions.
+**Close.** Thank them. Leave this slide up during questions.

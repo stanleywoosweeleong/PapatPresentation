@@ -724,7 +724,7 @@ const SLIDES = [
       </div>
     </div>
     <div class="callout small"><b>${t({en:'No signal?',ms:'Tiada liputan?',zh:'没有信号？'})}</b> ${t({en:'The report waits on the phone and sends itself when the connection returns. The screenshots on the previous slides show every step.',ms:'Aduan menunggu di telefon dan dihantar sendiri apabila sambungan pulih. Tangkapan skrin di slaid sebelum ini menunjukkan setiap langkah.',zh:'报告会先存在手机里，恢复网络后自动发送。前面几页的截图也展示了每一步。'})}</div>${foot()}`,
-  notes:`<b>3 min. Before the meeting:</b> sign in on the staff phone as an administrator, turn on Settings → Notifications and send yourself one test report; keep the phone unlocked with sound on. Administrators are alerted for reports <b>without a council</b>, so ask the volunteer to choose a <b>Community recorded</b> tree (a council tree alerts that council's staff instead). <b>During:</b> one person reports; hold up the staff phone when it buzzes; open the report; set In review, then Resolved; ask them to reopen the tree to see the status. If time allows, open a community tree with missing details → Edit details → fill in the road and choose the council. <b>After:</b> resolve the demo reports and hide any test tree.` },
+  notes:`<b>3 min. Before the meeting:</b> sign in on the staff phone as an administrator and tap <b>Turn on</b> when FindMyTree offers notifications (check Settings → Notifications says they are on), then send yourself one test report; keep the phone unlocked with sound on. Administrators are alerted for reports <b>without a council</b>, so ask the volunteer to choose a <b>Community recorded</b> tree (a council tree alerts that council's staff instead). <b>During:</b> one person reports; hold up the staff phone when it buzzes; open the report; set In review, then Resolved; ask them to reopen the tree to see the status. If time allows, open a community tree with missing details → Edit details → fill in the road and choose the council. <b>After:</b> resolve the demo reports and hide any test tree.` },
 
 /* 10 */ { min:0.75, name:'Privacy and safety',
   html: () => `${head({en:'Trust',ms:'Kepercayaan',zh:'信任'},{en:'Privacy and safety are built in',ms:'Privasi dan keselamatan terbina dalam',zh:'隐私和安全是内建的'})}
@@ -740,44 +740,45 @@ const SLIDES = [
     </div>${foot()}`,
   notes:`<b>45 s.</b> The main promise to residents: we never publish who added a record or who planted a tree. The main promise to councils: they only see their own reports, and every change to a record is traceable.` },
 
-/* 11 */ { min:0.75, name:'Running cost',
-  html: () => `${head({en:'Cost',ms:'Kos',zh:'费用'},{en:'Free for the pilot',ms:'Percuma untuk perintis',zh:'试行阶段免费'})}
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
-      ${[[{en:'App hosting',ms:'Pengehosan aplikasi',zh:'软件托管'},'GitHub Pages'],[{en:'Database & sign-in',ms:'Pangkalan data & log masuk',zh:'数据库与登录'},'Supabase Free'],[{en:'Phone alerts',ms:'Makluman telefon',zh:'手机提醒'},'Web Push'],[{en:'Person check',ms:'Semakan manusia',zh:'真人验证'},'Cloudflare Turnstile']]
-        .map(([l,n])=>`<div class="card" style="padding:16px 18px;min-width:0"><div class="gold" style="font-family:var(--display);font-weight:800;font-size:40px;line-height:1.1">RM 0</div><div class="small"><b>${t(l)}</b></div><div class="tiny muted">${n}</div></div>`).join('')}
-    </div>
-    <div class="row grow" style="gap:26px;align-items:stretch">
-      ${card({en:'When it grows: Supabase Pro, US$25 a month',ms:'Apabila berkembang: Supabase Pro, US$25 sebulan',zh:'规模扩大后：Supabase Pro，每月 25 美元'},{en:'Never pauses, 8 GB database, 2 million function calls a month (then US$2 per million).',ms:'Tidak pernah dijeda, pangkalan data 8 GB, 2 juta panggilan fungsi sebulan (kemudian US$2 setiap juta).',zh:'不会暂停，8 GB 数据库，每月 200 万次函数调用（超出每百万次 2 美元）。'})}
-      ${card({en:'What the free plan holds',ms:'Muatan pelan percuma',zh:'免费版能容纳多少'},{en:'500 MB database: about 3,000 tree photos at 100–150 KB each, and 500,000 function calls a month.',ms:'Pangkalan data 500 MB: kira-kira 3,000 gambar pokok (100–150 KB setiap satu), dan 500,000 panggilan fungsi sebulan.',zh:'500 MB 数据库：约 3,000 张树木照片（每张 100–150 KB），每月 50 万次函数调用。'})}
-    </div>
-    <div class="callout small">${t({en:'Free projects pause after a week without use. Move to Pro before a public launch.',ms:'Projek percuma dijeda selepas seminggu tidak digunakan. Naik taraf ke Pro sebelum pelancaran awam.',zh:'免费项目一周没人用就会暂停。正式公开前请升级到 Pro。'})}</div>${foot()}`,
-  notes:`<b>45 s.</b> Everything runs on free tiers today. The one cost to plan is Supabase Pro at US$25 a month once the public relies on it, mainly so the project never pauses and has room for photos. Phone alerts themselves are free. Check current prices on supabase.com before quoting a budget.` },
-
-/* 12 */ { min:1, name:'Pilot plan',
-  html: () => `${head({en:'Next',ms:'Seterusnya',zh:'下一步'},{en:'The pilot we propose',ms:'Perintis yang kami cadangkan',zh:'我们建议的试行'})}
-    <div class="row grow" style="gap:40px;align-items:flex-start">
-      <div class="steps grow">
-        ${step(1,{en:'Choose a pilot council and area',ms:'Pilih PBT dan kawasan perintis',zh:'选定试行的地方政府和区域'})}
-        ${step(2,{en:'Council staff sign in; we approve them',ms:'Kakitangan PBT log masuk; kami luluskan',zh:'职员登录，我们批准'})}
-        ${step(3,{en:'A community planting day',ms:'Hari penanaman komuniti',zh:'社区种树日'},{en:'Residents register and claim their trees; the council verifies; certificates go out.',ms:'Penduduk mendaftar dan menuntut pokok; PBT mengesahkan; sijil dikeluarkan.',zh:'居民登记、认领自己的树；地方政府核实；发出证书。'})}
-        ${step(4,{en:'Review after three months',ms:'Semakan selepas tiga bulan',zh:'三个月后检讨'},{en:'Trees mapped, reports resolved and how fast.',ms:'Pokok dipeta, aduan diselesaikan dan berapa cepat.',zh:'记录了多少树、解决了多少报告、处理多快。'})}
+/* 11 */ { min:1, name:'Running cost',
+  html: () => {
+    const R = 4.2, usd = n => 'US$' + n.toLocaleString('en-US', {minimumFractionDigits: n % 1 ? 2 : 0}), rm = n => 'RM ' + Math.round(n * R).toLocaleString('en-US');
+    const rows = [
+      [{en:'Supabase Pro: database, sign-in, photos',ms:'Supabase Pro: pangkalan data, log masuk, gambar',zh:'Supabase Pro：数据库、登录、照片'},{en:'US$25 × 12 months',ms:'US$25 × 12 bulan',zh:'每月 25 美元 × 12'},300],
+      [{en:'More storage as more trees are planted',ms:'Storan tambahan apabila lebih banyak pokok ditanam',zh:'种的树越多，需要的存储越多'},{en:'US$5 a month: 40 GB more, about 250,000 more photos',ms:'US$5 sebulan: 40 GB lagi, kira-kira 250,000 gambar lagi',zh:'每月 5 美元：多 40 GB，约 25 万张照片'},60],
+      [{en:'App hosting, phone alerts, person check',ms:'Pengehosan aplikasi, makluman telefon, semakan manusia',zh:'软件托管、手机提醒、真人验证'},{en:'GitHub Pages, Web Push, Cloudflare Turnstile',ms:'GitHub Pages, Web Push, Cloudflare Turnstile',zh:'GitHub Pages、Web Push、Cloudflare Turnstile'},0],
+    ];
+    const cell = 'padding:6px 12px;border-bottom:1px solid var(--line, #d9e1d6)', num = cell + ';text-align:right;white-space:nowrap';
+    const line = (label, sub, n, strong) => `<tr${strong ? ' style="font-weight:800"' : ''}><td style="${cell}">${t(label)}${sub ? `<div class="tiny muted" style="font-weight:400">${t(sub)}</div>` : ''}</td><td style="${num}">${usd(n)}</td><td style="${num}">${rm(n)}</td></tr>`;
+    const sub = rows.reduce((a, r) => a + r[2], 0), buffer = sub * 0.25, total = sub + buffer;
+    return `${head({en:'Cost',ms:'Kos',zh:'费用'},{en:'Free for the pilot, about RM 160 a month after launch',ms:'Perintis percuma, kira-kira RM 160 sebulan selepas itu',zh:'试行免费，正式推出后每月约 160 令吉'})}
+    <div class="row grow" style="gap:28px;align-items:flex-start">
+      <div class="card grow" style="padding:10px 14px;min-width:0">
+        <table class="small" style="width:100%;border-collapse:collapse">
+          <tr class="tiny muted"><th style="${cell};text-align:left">${t({en:'Yearly budget after the public launch',ms:'Bajet setahun selepas pelancaran awam',zh:'公开推出后的每年预算'})}</th><th style="${num}">US$</th><th style="${num}">RM</th></tr>
+          ${rows.map(r => line(r[0], r[1], r[2])).join('')}
+          ${line({en:'Subtotal',ms:'Jumlah kecil',zh:'小计'}, null, sub)}
+          ${line({en:'Contingency (25%)',ms:'Kontingensi (25%)',zh:'应急预备金（25%）'},{en:'Faster growth, exchange rate, tax',ms:'Pertumbuhan lebih cepat, kadar tukaran, cukai',zh:'增长更快、汇率、税'}, buffer)}
+          <tr class="gold" style="font-family:var(--display);font-weight:800;font-size:calc(30px*var(--k))"><td style="padding:10px 12px">${t({en:'Total a year',ms:'Jumlah setahun',zh:'每年合计'})}<div class="tiny muted" style="font-family:var(--sans, inherit);font-weight:400">${t({en:'About a month',ms:'Kira-kira sebulan',zh:'约每月'})}: ${usd(total / 12)} · ${rm(total / 12)}</div></td><td style="padding:10px 12px;text-align:right">${usd(total)}</td><td style="padding:10px 12px;text-align:right;white-space:nowrap">${rm(total)}</td></tr>
+        </table>
       </div>
-      <div class="col" style="width:540px;flex:none;gap:18px">
-        <div class="card" style="padding:18px 22px;display:flex;flex-direction:column;gap:10px"><b style="font-family:var(--display);font-size:calc(28px*var(--k))">${t({en:'What we need',ms:'Apa yang kami perlukan',zh:'我们需要'})}</b>
-          ${ticks([{en:'Approval to run the pilot',ms:'Kelulusan untuk menjalankan perintis',zh:'批准进行试行'},{en:'An introduction to a council contact',ms:'Perkenalan kepada pegawai PBT',zh:'介绍一位地方政府联络人'},{en:'A planting site and a date',ms:'Tapak dan tarikh penanaman',zh:'种树地点和日期'}])}</div>
-        <div class="card" style="padding:18px 22px;display:flex;flex-direction:column;gap:10px"><b style="font-family:var(--display);font-size:calc(28px*var(--k))">${t({en:'Coming next',ms:'Akan datang',zh:'接下来'})}</b>
-          <ul style="margin:0;padding-left:1.1em;display:grid;gap:6px" class="small">${[{en:'Email alerts for staff',ms:'Makluman e-mel untuk kakitangan',zh:'给职员的电邮提醒'},{en:'Correcting a tree\'s position on the map',ms:'Membetulkan kedudukan pokok di peta',zh:'更正树木在地图上的位置'},{en:'Translations checked by native speakers',ms:'Terjemahan disemak penutur asli',zh:'由母语人士校对翻译'}].map(x=>`<li>${t(x)}</li>`).join('')}</ul></div>
+      <div class="col" style="width:470px;flex:none;gap:18px">
+        ${card({en:'Pilot: RM 0',ms:'Perintis: RM 0',zh:'试行：0 令吉'},{en:'Everything runs on free plans. The free database holds about 3,000 tree photos (500 MB).',ms:'Semua pada pelan percuma: muat kira-kira 3,000 gambar pokok (500 MB).',zh:'全部使用免费方案。免费数据库约可存 3,000 张树木照片（500 MB）。'})}
+        ${card({en:'Why a buffer',ms:'Mengapa ada penampan',zh:'为什么要预留'},{en:'Every planted tree adds photos. Pro includes 8 GB (about 50,000 photos); each extra GB is US$0.125 a month.',ms:'Setiap pokok menambah gambar. Pro: 8 GB (kira-kira 50,000 gambar); setiap GB tambahan US$0.125 sebulan.',zh:'每种一棵树都会增加照片。Pro 含 8 GB（约 5 万张照片）；每多 1 GB 每月 0.125 美元。'})}
+    <div class="tiny muted" style="padding:0 6px">${t({en:'RM at 4.20 per US$ (about 4.1 now), billed monthly in US$. Move to Pro before the public launch: free projects pause after a week unused.',ms:'RM pada 4.20 setiap US$ (kini kira-kira 4.1), dibil bulanan dalam US$. Naik taraf ke Pro sebelum pelancaran awam: projek percuma dijeda selepas seminggu tidak digunakan.',zh:'按 1 美元兑 4.20 令吉计算（目前约 4.1），每月以美元收费。公开推出前升级到 Pro：免费项目一周没人用就会暂停。'})}</div>
       </div>
-    </div>${foot()}`,
-  notes:`<b>1 min.</b> Keep the ask concrete: approval, one council contact, one planting site and date. Measure after three months. Mention what we'll build next so it's clear the app keeps improving.` },
+    </div>
+${foot()}`;
+  },
+  notes:`<b>1 min.</b> The pilot costs nothing. After a public launch the one real bill is Supabase Pro, US$25 a month. We add US$5 a month for storage, because every tree planted adds photos, and a 25% contingency for faster growth, the exchange rate and any service tax on overseas digital services. That gives US$450 a year, about RM 1,890, or roughly RM 160 a month. Ringgit figures use 4.20 to the dollar, a little above today's rate on purpose. Check supabase.com/pricing before quoting a final budget.` },
 
-/* 13 */ { min:0.5, name:'Thank you', deep:true,
+/* 12 */ { min:0.5, name:'Thank you', deep:true,
   html: () => `<div class="col grow" style="justify-content:center;gap:30px">
       <h1 style="font-size:88px">${dual({en:'Thank you. Questions?',ms:'Terima kasih. Ada soalan?',zh:'谢谢！有问题吗？'})}</h1>
       <div style="margin-top:-6px">${waButton()}</div>
       <p class="sub">${dual({en:'Try it this week: map a tree near you and tell us what is missing.',ms:'Cuba minggu ini: petakan pokok berhampiran anda dan beritahu kami apa yang kurang.',zh:'这周试试看：记录你家附近的一棵树，告诉我们还缺什么。'})}</p>
     </div>${foot()}`,
-  notes:`<b>Close.</b> Thank them. Repeat the three asks from the previous slide. Leave this slide up during questions.` },
+  notes:`<b>Close.</b> Thank them. Leave this slide up during questions.` },
 ];
 
 /* Each topic slide is followed by an optional "inside the app" slide with real screens. The topic slide gives up 15 s so the plan stays the same. */

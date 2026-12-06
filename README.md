@@ -1,6 +1,6 @@
 # FindMyTree briefing
 
-Slides for the FindMyTree pilot briefing: 17 slides in English, Bahasa Malaysia and 中文, timed for a 15-minute slot with a live test. Each topic slide is followed by an optional "inside the app" slide with real FindMyTree screens (demo data).
+Slides for the FindMyTree pilot briefing: 16 slides in English, Bahasa Malaysia and 中文, timed for a 15-minute slot with a live test. Each topic slide is followed by an optional "inside the app" slide with real FindMyTree screens (demo data).
 
 - **Online:** https://stanleywoosweeleong.github.io/PapatPresentation/ (installable to a phone's home screen; works offline after the first visit)
 - **The app:** https://stanleywoosweeleong.github.io/findmytree/static/
@@ -13,7 +13,7 @@ Built on the presenting app from [SharingEvent](https://github.com/stanleywooswe
 
 ## Before the live test
 
-1. On the staff phone, sign in to FindMyTree as an administrator, open **Settings → Notifications** and turn them on. Send one test report and check that the alert arrives.
+1. On the staff phone, sign in to FindMyTree as an administrator, tap **Turn on** when FindMyTree offers notifications (Settings → Notifications should say they are on). Send one test report and check that the alert arrives.
 2. Keep the phone unlocked with the sound on.
 3. Administrators are alerted for reports **without a council**, so the volunteer should report a tree marked **Community recorded**.
 4. Afterwards, resolve the demo reports and hide any test tree.
@@ -49,4 +49,4 @@ Built on the presenting app from [SharingEvent](https://github.com/stanleywooswe
 
 The slide text is in `index.html`, in the `SLIDES` list (each text has `en`, `ms` and `zh`). The Malay and Chinese wording was drafted by machine: please have native speakers check it.
 
-Costs on the cost slide (Supabase Free and Pro) were current in December 2026; check supabase.com before quoting a budget.
+Costs on the cost slide (Supabase Free and Pro, US$25 a month plus US$5 for storage growth and a 25% contingency, converted at RM 4.20 to the dollar) were current in December 2026; check supabase.com/pricing before quoting a budget.
